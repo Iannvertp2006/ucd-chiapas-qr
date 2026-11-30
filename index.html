@@ -403,21 +403,21 @@
         }
 
         const photoHtml = v.foto
-          ? `<img src="fotos/${encodeURIComponent(v.foto)}?v=${v.foto_v || '1'}" alt="Fotografía Vehículo Folio #${escapar(v.folio)}" onerror="this.style.display='none';document.getElementById('fallbackNoPhoto').style.display='block';" />
-             <div id="fallbackNoPhoto" class="no-photo" style="display:none;">Unidad registrada en Padrón Oficial UCD Chiapas 2026</div>`
-          : `<div class="no-photo">📋 Expediente Activo en Padrón Oficial UCD Chiapas 2026<br>(Fotografía en archivo físico de oficina)</div>`;
+          ? `<img src="fotos/${encodeURIComponent(v.foto)}?v=${v.foto_v || '1'}" alt="Fotografía del Vehículo Folio #${escapar(v.folio)}" onerror="this.style.display='none';document.getElementById('fallbackNoPhoto').style.display='block';" />
+             <div id="fallbackNoPhoto" class="no-photo" style="display:none;">🚘 Unidad afiliada activa en Padrón Oficial UCD Chiapas 2026</div>`
+          : `<div class="no-photo">🚘 Unidad Afiliada Activa en Padrón Oficial UCD Chiapas 2026<br><span style="font-weight:500;font-size:11px;">(Fotografía del vehículo pendiente de carga)</span></div>`;
 
         box.innerHTML = `
           <div class="status-banner status-ok">
             <div class="dot"></div>
-            <span>AFILIACIÓN OFICIAL VERIFICADA • VIGENCIA ENE - DIC 2026</span>
+            <span>UNIDAD VEHICULAR AFILIADA VIGENTE • PADRÓN 2026</span>
           </div>
 
           <div class="folio-grid">
             <div class="folio-card">
-              <div class="lbl">No. Afiliación / Folio</div>
+              <div class="lbl">Folio Vehicular UCD</div>
               <div class="val-folio">#${escapar(v.folio)}</div>
-              <div class="val-sub">PLACA UCD: ${escapar(v.placa_ucd || v.folio)}</div>
+              <div class="val-sub">REGISTRO: ${escapar(v.placa_ucd || v.folio)}</div>
             </div>
             <div class="folio-card">
               <div class="lbl">Adscripción Oficial</div>
@@ -427,38 +427,34 @@
           </div>
 
           <div class="photo-box">
-            <div class="sec-title">EVIDENCIA FOTOGRÁFICA OFICIAL DE LA UNIDAD</div>
+            <div class="sec-title">FOTOGRAFÍA OFICIAL DEL VEHÍCULO REGISTRADO</div>
             <div class="photo-wrap">${photoHtml}</div>
           </div>
 
           <div class="data-card">
-            <div class="sec-title">DATOS DEL TITULAR AGREMIADO Y UNIDAD VEHICULAR</div>
+            <div class="sec-title">FICHA PÚBLICA DE DATOS DEL VEHÍCULO AFILIADO</div>
             <div class="data-row">
-              <span class="data-k">Propietario Titular</span>
-              <span class="data-v">${escapar(v.propietario)}</span>
+              <span class="data-k">Marca y Línea / Tipo de Unidad</span>
+              <span class="data-v">${escapar(v.marca)} — ${escapar(v.modelo)}</span>
             </div>
             <div class="data-row">
-              <span class="data-k">Suplentes Autorizados</span>
-              <span class="data-v">1) ${escapar(v.suplente1 || 'XXXXXXXXXX')} &nbsp;•&nbsp; 2) ${escapar(v.suplente2 || 'XXXXXXXXXX')}</span>
+              <span class="data-k">Modelo (Año) y Color</span>
+              <span class="data-v">MODELO ${escapar(v.anio)} &nbsp;•&nbsp; COLOR ${escapar(v.color || 'BLANCO')}</span>
             </div>
             <div class="data-row">
-              <span class="data-k">Domicilio Registrado</span>
-              <span class="data-v">${escapar(v.domicilio || 'DOM CONOCIDO')}</span>
-            </div>
-            <div class="data-row">
-              <span class="data-k">Vehículo (Marca / Tipo / Año / Color)</span>
-              <span class="data-v">${escapar(v.marca)} ${escapar(v.modelo)} — MODELO ${escapar(v.anio)} (${escapar(v.color || 'S/D')})</span>
-            </div>
-            <div class="data-row">
-              <span class="data-k">Número de Serie / VIN Oficial</span>
+              <span class="data-k">Número de Serie / VIN del Vehículo</span>
               <span class="data-v data-vin">${escapar(v.vin)}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-k">Vigencia y Organización</span>
+              <span class="data-v">ENERO – DICIEMBRE 2026 &nbsp;•&nbsp; U.C.D. CHIAPAS</span>
             </div>
           </div>
 
-          <div class="seal-pill">🛡️ SELLO DIGITAL ANTIFALSIFICACIÓN: ${escapar(v.sello || 'UCD26-VERIFICADO')}</div>
+          <div class="seal-pill">🛡️ SELLO DE VERIFICACIÓN VEHICULAR: ${escapar(v.sello || 'UCD26-VERIFICADO')}</div>
 
           <div class="legal">
-            <b>AMPARO CONSTITUCIONAL Y ESTATUTARIO:</b> Se suplica a las Autoridades Civiles, Militares y de Tránsito brindar las facilidades necesarias para la libre circulación de la unidad descrita, afiliada al Padrón Estatal de la <b>Unión Campesina Democrática (U.C.D.) Chiapas</b> conforme a los Artículos 8° y 9° Constitucionales.
+            <b>INFORMACIÓN PÚBLICA DE LIBRE CIRCULACIÓN:</b> Esta ficha pública certifica únicamente los datos de identificación de la unidad afiliada al Padrón Estatal de la <b>Unión Campesina Democrática (U.C.D.) Chiapas</b> (datos personales del socio protegidos). Se suplica a las Autoridades Civiles, Militares y de Tránsito brindar las facilidades necesarias conforme a los Artículos 8° y 9° Constitucionales.
           </div>
         `;
       } catch (err) {
