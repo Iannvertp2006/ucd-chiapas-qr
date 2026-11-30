@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificación Oficial QR • UCD Chiapas 2026</title>
+  <style>
+    :root {
+      --green-dark: #143a2a;
+      --green-mid: #1b4332;
+      --green-soft: #e8f5e9;
+      --gold: #c59b27;
+      --gold-bright: #fde047;
+      --crimson: #990000;
+      --bg: #eef2f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      margin: 0;
+      padding: 14px 10px 36px;
+      background: linear-gradient(160deg, #0b2419 0%, #163d2d 42%, #e8eeeb 42.1%, #eef2f0 100%);
+      min-height: 100vh;
+      color: var(--text);
+    }
+    .sheet {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid var(--green-dark);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+    }
+    .header {
+      background: linear-gradient(135deg, #0d2b1f 0%, #1b4332 100%);
+      color: #fff;
+      padding: 18px 16px 16px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .emblem {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .emblem-sun {
+      width: 18px;
+      height: 10px;
+      background: #f59e0b;
+      border-radius: 18px 18px 0 0;
+      margin-bottom: 1px;
+    }
+    .emblem-ucd {
+      font-weight: 900;
+      font-size: 14px;
+      color: var(--crimson);
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+    .emblem-lines {
+      width: 28px;
+      height: 3px;
+      background: #15803d;
+      margin-top: 2px;
+      border-radius: 2px;
+    }
+    .header-txt h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+    .header-txt .sub1 {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #bbf7d0;
+      font-weight: 700;
+    }
+    .header-txt .sub2 {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+    .body {
+      padding: 16px;
+    }
+    .status-banner {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .status-ok {
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+    }
+    .status-error {
+      background: #fee2e2;
+      border: 2px solid #dc2626;
+      color: #7f1d1d;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.25);
+      flex-shrink: 0;
+    }
+    .folio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .folio-card {
+      background: #f8fbf9;
+      border: 1.5px solid #b7e4c7;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .folio-card .lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green-mid);
+      text-transform: uppercase;
+    }
+    .folio-card .val-folio {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-top: 2px;
+      line-height: 1.1;
+    }
+    .folio-card .val-mun {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 5px;
+    }
+    .folio-card .val-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: #15803d;
+      margin-top: 2px;
+    }
+    .photo-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: #f8fafc;
+    }
+    .sec-title {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 8px 12px;
+      text-align: center;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #b7e4c7;
+    }
+    .photo-wrap {
+      padding: 12px;
+      text-align: center;
+    }
+    .photo-wrap img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 10px;
+      border: 2.5px solid var(--green-dark);
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .no-photo {
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .data-card {
+      border: 1.5px solid #b7e4c7;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .data-row {
+      display: flex;
+      flex-direction: column;
+      padding: 9px 13px;
+      border-bottom: 1px solid #e2f1e7;
+      background: #fff;
+    }
+    .data-row:nth-child(odd) {
+      background: #f6fcf8;
+    }
+    .data-row:last-child { border-bottom: none; }
+    .data-k {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green-mid);
+      text-transform: uppercase;
+    }
+    .data-v {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .data-vin {
+      font-family: "Courier New", Consolas, monospace;
+      color: var(--crimson);
+      font-size: 16px;
+      letter-spacing: 0.6px;
+    }
+    .seal-pill {
+      background: #0d2b1f;
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+      font-family: "Courier New", Consolas, monospace;
+    }
+    .legal {
+      background: #fefce8;
+      border: 1.5px solid #fde047;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #1e293b;
+      text-align: justify;
+      margin-bottom: 14px;
+    }
+    .footer {
+      background: var(--green-dark);
+      color: #fff;
+      padding: 14px 14px 16px;
+      text-align: center;
+    }
+    .footer .coord {
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .footer .addr {
+      font-size: 11px;
+      color: #d1fae5;
+      margin-bottom: 10px;
+    }
+    .call-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .call-btn {
+      background: var(--gold);
+      color: #0b2419;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .search-box input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid var(--green-mid);
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .search-box button {
+      background: var(--green-dark);
+      color: var(--gold-bright);
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div class="emblem">
+        <div class="emblem-sun"></div>
+        <div class="emblem-ucd">UCD</div>
+        <div class="emblem-lines"></div>
+      </div>
+      <div class="header-txt">
+        <h1>UNIÓN CAMPESINA DEMOCRÁTICA</h1>
+        <p class="sub1">COMITÉ EJECUTIVO ESTATAL CHIAPAS</p>
+        <p class="sub2">VERIFICACIÓN DIGITAL OFICIAL • PADRÓN 2026</p>
+      </div>
+    </div>
+
+    <div class="body" id="appContent">
+      <div class="status-banner status-ok">⏳ Consultando Padrón Oficial UCD Chiapas 2026...</div>
+    </div>
+
+    <div class="footer">
+      <div class="coord">C. HERMINIO VERDUGO MUÑOZ • COORDINADOR ESTATAL CHIAPAS</div>
+      <div class="addr">18 SUR Y 4a PONIENTE, COL. SAN CARALAMPIO, TAPACHULA, CHIAPAS</div>
+      <div class="call-row">
+        <a class="call-btn" href="tel:9621905280">📞 Oficina: 962 190 52 80</a>
+        <a class="call-btn" href="tel:9621891947">📱 Cel: 962 189 19 47</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function shardPorFolio(folio) {
+      const digits = (folio || '').replace(/\D/g, '');
+      return digits.length > 0 ? digits[digits.length - 1] : 'otros';
+    }
+
+    function escapar(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function buscarFolioManual() {
+      const f = (document.getElementById('manualFolio').value || '').trim().toUpperCase();
+      if (f) {
+        window.location.search = '?f=' + encodeURIComponent(f);
+      }
+    }
+
+    async function cargarExpediente() {
+      const params = new URLSearchParams(window.location.search);
+      const folioParam = (params.get('f') || params.get('folio') || '').trim().toUpperCase();
+      const box = document.getElementById('appContent');
+
+      if (!folioParam) {
+        box.innerHTML = `
+          <div class="status-banner status-ok">🔎 Portal Público de Verificación Vehicular UCD Chiapas 2026</div>
+          <p style="font-size:13px;color:#334155;text-align:center;">Ingresa el número de Folio / Afiliación UCD para consultar su vigencia oficial:</p>
+          <div class="search-box">
+            <input id="manualFolio" type="text" placeholder="Ej. 47781" />
+            <button onclick="buscarFolioManual()">Consultar</button>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const shard = shardPorFolio(folioParam);
+        const resp = await fetch(`datos/${shard}.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!resp.ok) throw new Error('No se encontró el archivo de padrón.');
+        const mapa = await resp.json();
+        const v = mapa[folioParam];
+
+        if (!v || v.activo === false) {
+          box.innerHTML = `
+            <div class="status-banner status-error">🚫 EXPEDIENTE NO VIGENTE O DADO DE BAJA (#${escapar(folioParam)})</div>
+            <p style="font-size:13.5px;color:#334155;text-align:center;line-height:1.5;">
+              El folio <b>#${escapar(folioParam)}</b> no se encuentra activo en el Padrón Oficial vigente del Comité Estatal UCD Chiapas 2026 o fue dado de baja.<br><br>
+              Para aclaraciones comuníquese a las oficinas oficiales en Tapachula, Chiapas.
+            </p>
+            <div class="search-box">
+              <input id="manualFolio" type="text" placeholder="Consultar otro folio..." />
+              <button onclick="buscarFolioManual()">Buscar</button>
+            </div>
+          `;
+          return;
+        }
+
+        const photoHtml = v.foto
+          ? `<img src="fotos/${encodeURIComponent(v.foto)}?v=${v.foto_v || '1'}" alt="Fotografía Vehículo Folio #${escapar(v.folio)}" onerror="this.style.display='none';document.getElementById('fallbackNoPhoto').style.display='block';" />
+             <div id="fallbackNoPhoto" class="no-photo" style="display:none;">Unidad registrada en Padrón Oficial UCD Chiapas 2026</div>`
+          : `<div class="no-photo">📋 Expediente Activo en Padrón Oficial UCD Chiapas 2026<br>(Fotografía en archivo físico de oficina)</div>`;
+
+        box.innerHTML = `
+          <div class="status-banner status-ok">
+            <div class="dot"></div>
+            <span>AFILIACIÓN OFICIAL VERIFICADA • VIGENCIA ENE - DIC 2026</span>
+          </div>
+
+          <div class="folio-grid">
+            <div class="folio-card">
+              <div class="lbl">No. Afiliación / Folio</div>
+              <div class="val-folio">#${escapar(v.folio)}</div>
+              <div class="val-sub">PLACA UCD: ${escapar(v.placa_ucd || v.folio)}</div>
+            </div>
+            <div class="folio-card">
+              <div class="lbl">Adscripción Oficial</div>
+              <div class="val-mun">${escapar(v.municipio || 'TAPACHULA')}</div>
+              <div class="val-sub">ESTADO DE ${escapar(v.estado || 'CHIAPAS')}</div>
+            </div>
+          </div>
+
+          <div class="photo-box">
+            <div class="sec-title">EVIDENCIA FOTOGRÁFICA OFICIAL DE LA UNIDAD</div>
+            <div class="photo-wrap">${photoHtml}</div>
+          </div>
+
+          <div class="data-card">
+            <div class="sec-title">DATOS DEL TITULAR AGREMIADO Y UNIDAD VEHICULAR</div>
+            <div class="data-row">
+              <span class="data-k">Propietario Titular</span>
+              <span class="data-v">${escapar(v.propietario)}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-k">Suplentes Autorizados</span>
+              <span class="data-v">1) ${escapar(v.suplente1 || 'XXXXXXXXXX')} &nbsp;•&nbsp; 2) ${escapar(v.suplente2 || 'XXXXXXXXXX')}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-k">Domicilio Registrado</span>
+              <span class="data-v">${escapar(v.domicilio || 'DOM CONOCIDO')}</span>
+            </div>
+            <div class="data-row">
+              <span class="data-k">Vehículo (Marca / Tipo / Año / Color)</span>
+              <span class="data-v">${escapar(v.marca)} ${escapar(v.modelo)} — MODELO ${escapar(v.anio)} (${escapar(v.color || 'S/D')})</span>
+            </div>
+            <div class="data-row">
+              <span class="data-k">Número de Serie / VIN Oficial</span>
+              <span class="data-v data-vin">${escapar(v.vin)}</span>
+            </div>
+          </div>
+
+          <div class="seal-pill">🛡️ SELLO DIGITAL ANTIFALSIFICACIÓN: ${escapar(v.sello || 'UCD26-VERIFICADO')}</div>
+
+          <div class="legal">
+            <b>AMPARO CONSTITUCIONAL Y ESTATUTARIO:</b> Se suplica a las Autoridades Civiles, Militares y de Tránsito brindar las facilidades necesarias para la libre circulación de la unidad descrita, afiliada al Padrón Estatal de la <b>Unión Campesina Democrática (U.C.D.) Chiapas</b> conforme a los Artículos 8° y 9° Constitucionales.
+          </div>
+        `;
+      } catch (err) {
+        box.innerHTML = `
+          <div class="status-banner status-error">⚠️ Error al consultar el padrón oficial</div>
+          <p style="font-size:13px;color:#475569;text-align:center;">Verifique su conexión a internet e intente recargar la página.</p>
+        `;
+      }
+    }
+
+    cargarExpediente();
+  </script>
+</body>
+</html>
