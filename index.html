@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verificación Oficial QR • UCD Chiapas 2026</title>
+  <title>Verificación Oficial QR • UCD Chiapas 2027</title>
   <style>
     :root {
       --green-dark: #143a2a;
@@ -328,12 +328,12 @@
       <div class="header-txt">
         <h1>UNIÓN CAMPESINA DEMOCRÁTICA</h1>
         <p class="sub1">COMITÉ EJECUTIVO ESTATAL CHIAPAS</p>
-        <p class="sub2">VERIFICACIÓN DIGITAL OFICIAL • PADRÓN 2026</p>
+        <p class="sub2">VERIFICACIÓN DIGITAL OFICIAL • PADRÓN 2027</p>
       </div>
     </div>
 
     <div class="body" id="appContent">
-      <div class="status-banner status-ok">⏳ Consultando Padrón Oficial UCD Chiapas 2026...</div>
+      <div class="status-banner status-ok">⏳ Consultando Padrón Oficial UCD Chiapas 2027...</div>
     </div>
 
     <div class="footer">
@@ -370,7 +370,7 @@
 
       if (!folioParam) {
         box.innerHTML = `
-          <div class="status-banner status-ok">🔎 Portal Público de Verificación Vehicular UCD Chiapas 2026</div>
+          <div class="status-banner status-ok">🔎 Portal Público de Verificación Vehicular UCD Chiapas 2027</div>
           <p style="font-size:13px;color:#334155;text-align:center;">Ingresa el número de Folio / Afiliación UCD para consultar su vigencia oficial:</p>
           <div class="search-box">
             <input id="manualFolio" type="text" placeholder="Ej. 47781" />
@@ -391,7 +391,7 @@
           box.innerHTML = `
             <div class="status-banner status-error">🚫 EXPEDIENTE NO VIGENTE O DADO DE BAJA (#${escapar(folioParam)})</div>
             <p style="font-size:13.5px;color:#334155;text-align:center;line-height:1.5;">
-              El folio <b>#${escapar(folioParam)}</b> no se encuentra activo en el Padrón Oficial vigente del Comité Estatal UCD Chiapas 2026 o fue dado de baja.<br><br>
+              El folio <b>#${escapar(folioParam)}</b> no se encuentra activo en el Padrón Oficial vigente del Comité Estatal UCD Chiapas 2027 o fue dado de baja.<br><br>
               Para aclaraciones comuníquese a las oficinas oficiales en Tapachula, Chiapas.
             </p>
             <div class="search-box">
@@ -404,13 +404,13 @@
 
         const photoHtml = v.foto
           ? `<img src="fotos/${encodeURIComponent(v.foto)}?v=${v.foto_v || '1'}" alt="Fotografía del Vehículo Folio #${escapar(v.folio)}" onerror="this.style.display='none';document.getElementById('fallbackNoPhoto').style.display='block';" />
-             <div id="fallbackNoPhoto" class="no-photo" style="display:none;">🚘 Unidad afiliada activa en Padrón Oficial UCD Chiapas 2026</div>`
-          : `<div class="no-photo">🚘 Unidad Afiliada Activa en Padrón Oficial UCD Chiapas 2026<br><span style="font-weight:500;font-size:11px;">(Fotografía del vehículo pendiente de carga)</span></div>`;
+             <div id="fallbackNoPhoto" class="no-photo" style="display:none;">🚘 Unidad afiliada activa en Padrón Oficial UCD Chiapas 2027</div>`
+          : `<div class="no-photo">🚘 Unidad Afiliada Activa en Padrón Oficial UCD Chiapas 2027<br><span style="font-weight:500;font-size:11px;">(Fotografía del vehículo pendiente de carga)</span></div>`;
 
         box.innerHTML = `
           <div class="status-banner status-ok">
             <div class="dot"></div>
-            <span>UNIDAD VEHICULAR AFILIADA VIGENTE • PADRÓN 2026</span>
+            <span>UNIDAD VEHICULAR AFILIADA VIGENTE • PADRÓN 2027</span>
           </div>
 
           <div class="folio-grid">
@@ -447,11 +447,11 @@
             </div>
             <div class="data-row">
               <span class="data-k">Vigencia y Organización</span>
-              <span class="data-v">ENERO – DICIEMBRE 2026 &nbsp;•&nbsp; U.C.D. CHIAPAS</span>
+              <span class="data-v">ENERO – DICIEMBRE 2027 &nbsp;•&nbsp; U.C.D. CHIAPAS</span>
             </div>
           </div>
 
-          <div class="seal-pill">🛡️ SELLO DE VERIFICACIÓN VEHICULAR: ${escapar(v.sello || 'UCD26-VERIFICADO')}</div>
+          <div class="seal-pill">🛡️ SELLO DE VERIFICACIÓN VEHICULAR: ${escapar(v.sello || 'UCD27-VERIFICADO')}</div>
 
           <div class="legal">
             <b>INFORMACIÓN PÚBLICA DE LIBRE CIRCULACIÓN:</b> Esta ficha pública certifica únicamente los datos de identificación de la unidad afiliada al Padrón Estatal de la <b>Unión Campesina Democrática (U.C.D.) Chiapas</b> (datos personales del socio protegidos). Se suplica a las Autoridades Civiles, Militares y de Tránsito brindar las facilidades necesarias conforme a los Artículos 8° y 9° Constitucionales.
